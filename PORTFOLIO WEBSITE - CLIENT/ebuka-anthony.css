@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    scroll-behavior: smooth;
+    margin-left: auto;
+    margin-right: auto;
+    color: #fff;
+    background-color: #222;
+    display: flex;               /* NEW */
+    flex-direction: column;      /* NEW */
+    align-items: center;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.navbar .logo {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.contact-btn {
+    background: #ff9800;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.contact-btn:hover {
+    background: #e68900;
+}
+
+/* SECTIONS */
+.section {
+    height: auto;
+    padding: 120px 40px;      /* Space because navbar is fixed */
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 40px;
+}
+
+.location {
+    margin: 40px;
+}
+
+.anthony {
+    width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.project-work {
+    padding: 30px;
+    margin: 20px;
+    line-height: 30px;
+    max-width: 400px;
+    height: 500px;
+    background: #111; /* optional, remove if you want */
+    color: #fff;      /* optional */
+    position: relative;
+    border-radius: 10px;
+    z-index: 0;
+}
+
+/* Glowing Animated Border */
+.project-work::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px; /* Border thickness */
+    border-radius: 10px;
+
+    background: linear-gradient(90deg,
+        #ff0000,
+        #ff7a00,
+        #ffff00,
+        #00ff00,
+        #00ffff,
+        #0000ff,
+        #8a00ff,
+        #ff00d4,
+        #ff0000
+    );
+    
+    background-size: 300%;
+    animation: glow 4s linear infinite;
+
+    z-index: -1;
+
+    /* This creates the transparent center and visible border */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+}
+
+/* Animation */
+@keyframes glow {
+    0%   { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+
+.project-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;  /* NEW — center items horizontally */
+    align-items: center;       /* NEW — center items vertically if needed */
+    gap: 20px;                 /* Optional: adds space between project cards */
+}
+
+
+.project-header {
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+}
+
+.see-more {
+    padding: 8px;
+    background-color: #ff9800;
+    color: #fff;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* CONTACT PAGE STYLING */
+
+.contact-section {
+    padding: 120px 40px;
+}
+
+.contact-details {
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+.contact-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-details a {
+    text-decoration: none;
+    color: #ff9800;
+}
+
+@media (max-width: 600px) {
+    .project-work {
+        max-width: 90%;
+        text-align: center; /* Align content inside the card */
+    }
+
+    .container {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-work {
+        width: 90%;
+        text-align: center;
+    }
+}
